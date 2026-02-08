@@ -1,12 +1,28 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   templateUrl: './header.html',
-  styleUrl: './header.css',
+  styleUrls: ['./header.css']
 })
 export class Header {
 
+  isLoggedIn: boolean = false;
+
+  constructor(private router: Router) {}
+
+  ngOnInit() {
+    this.isLoggedIn = sessionStorage.getItem('loggedIn') === 'true';
+  }
+
+  logout() {
+    sessionStorage.removeItem('loggedIn');
+    sessionStorage.removeItem('userDetails');
+    this.isLoggedIn = false;
+    this.router.navigate(['/login']);
+  }
 }

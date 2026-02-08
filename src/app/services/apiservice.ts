@@ -5,25 +5,25 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class ApiService {
-  baseUrl:string='http://localhost:3000/products';
+
+  baseUrl: string = 'http://localhost:3000/products';
 
   constructor(private http: HttpClient) {}
 
-  addProduct(product:any) {
-    return this.http.post(this.baseUrl,product);
+
+  addProduct(product: any) {
+    return this.http.post(this.baseUrl, product);
   }
   getProducts() {
-  return this.http.get<any[]>(this.baseUrl);
+    return this.http.get<any[]>(this.baseUrl);
   }
-  getProductById(id: number) {
-  return this.http.get(`${this.baseUrl}/${id}`);
+  getProductById(id: string) {
+    return this.http.get(`${this.baseUrl}/${id}`);
   }
-  updateProduct(id: number, product: any) {
+  updateProduct(id: string, product: any) {
     return this.http.put(`${this.baseUrl}/${id}`, product);
   }
-  deleteProduct(id: number) {
-  return this.http.delete(`${this.baseUrl}/${id}`);
+  deleteProduct(id: string) {
+    return this.http.delete(`${this.baseUrl}/${id}`);
+  }
 }
-}
-
-

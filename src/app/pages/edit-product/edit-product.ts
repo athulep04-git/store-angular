@@ -21,7 +21,7 @@ export class EditProduct {
     description: ''
   };
 
-  productId!: number;
+  productId!: string;
 
   constructor(
     private api: ApiService,
@@ -30,13 +30,23 @@ export class EditProduct {
   ) {}
 
   ngOnInit() {
+    const id = this.route.snapshot.paramMap.get('id');
+
+    if (!id) {
+      alert('Invalid product');
+      this.router.navigate(['/all-products']);
+      return;
+    }
+
+    this.productId = id;
+
     this.api.getProductById(this.productId).subscribe({
       next: (res: any) => {
         this.product = res;
       },
-      error: (err: any) => {
+      error: () => {
         alert('Product not found');
-        this.router.navigate(['/products']);
+        this.router.navigate(['/all-products']);
       }
     });
   }
@@ -45,7 +55,7 @@ export class EditProduct {
     this.api.updateProduct(this.productId, this.product).subscribe({
       next: () => {
         alert('Product updated successfully');
-        this.router.navigate(['/products']);
+        this.router.navigate(['/all-products']);
       },
       error: (err: any) => {
         console.log('Error updating product', err);

@@ -13,7 +13,6 @@ import { ApiService } from '../../services/apiservice';
 export class AllProducts {
 
   products: any[] = [];
-  
 
   constructor(private api: ApiService) {}
 
@@ -27,12 +26,12 @@ export class AllProducts {
         this.products = res;
       },
       error: (err: any) => {
-        console.log('Error in fetching products ' + err);
+        console.log('Error fetching products', err);
       }
     });
   }
 
-  deleteProduct(id: number) {
+  deleteProduct(id:string) {
     if (confirm('Are you sure you want to delete this product?')) {
       this.api.deleteProduct(id).subscribe({
         next: () => {
@@ -40,7 +39,7 @@ export class AllProducts {
           this.getProducts();
         },
         error: (err: any) => {
-          console.log('Error in deleting product ' + err);
+          console.log('Error deleting product', err);
         }
       });
     }

@@ -1,0 +1,84 @@
+<div class="add-product-page">
+
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="add-card">
+
+      <div class="text-center mb-4">
+        <h3 class="fw-bold mb-1">Add New Product</h3>
+        <p class="text-muted mb-0">
+          Fill in the details to add a product to your store
+        </p>
+      </div>
+
+      <form (ngSubmit)="addProduct()">
+
+        <div class="mb-3">
+          <label class="form-label">Product Name</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter product name"
+            name="name"
+            [(ngModel)]="product.name"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter product category"
+            name="category"
+            [(ngModel)]="product.category"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Price</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Enter product price"
+            name="price"
+            [(ngModel)]="product.price"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Image URL</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter image URL"
+            name="image"
+            [(ngModel)]="product.image"
+            required
+          >
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="Enter product description"
+            name="description"
+            [(ngModel)]="product.description"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 py-2">
+          Add Product
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

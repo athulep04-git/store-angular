@@ -1,0 +1,55 @@
+.hero-section {
+  background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  min-height: 80vh;
+}
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.feature-card {
+  padding: 2rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.product-card {
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.testimonial-section {
+  background: #f8f9fa;
+  padding: 4rem 1rem;
+}
+
+.testimonial-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}

@@ -1,0 +1,14 @@
+.edit-product-page {
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1503602642458-232111445657');
+  background-size: cover;
+  background-position: center;
+}
+.edit-card {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}

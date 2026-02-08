@@ -6,8 +6,8 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ApiService {
 
-  baseUrl: string = 'http://localhost:3000/products';
-
+  // baseUrl: string = 'http://localhost:3000/products';
+  baseUrl: string = 'https://store-server1.onrender.com/products';
   constructor(private http: HttpClient) {}
 
 
@@ -15,7 +15,7 @@ export class ApiService {
     return this.http.post(this.baseUrl, product);
   }
   getProducts() {
-    return this.http.get<any[]>(this.baseUrl);
+    return this.http.get(this.baseUrl);
   }
   getProductById(id: string) {
     return this.http.get(`${this.baseUrl}/${id}`);
